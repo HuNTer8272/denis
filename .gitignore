@@ -1,0 +1,9 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# data files written when you run the server locally
+*.rdb
+*.aof

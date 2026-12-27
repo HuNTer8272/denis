@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Build and test
+        run: sh ./mvnw -B verify
+        shell: bash
+
+  redis-compat:
+    # diff Denis's replies against a real Redis, and smoke-test with redis-cli and redis-benchmark
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:8.0
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Install redis-cli and redis-benchmark
+        run: sudo apt-get update && sudo apt-get install -y redis-tools
+      - name: Build
+        run: sh ./mvnw -B -q package -DskipTests
+      - name: Start Denis
+        run: |
+          java -jar target/denis.jar --port 7379 --save "" > denis.log 2>&1 &
+          for i in $(seq 1 30); do redis-cli -p 7379 ping && break; sleep 1; done
+      - name: Compare replies with Redis
+        run: bash scripts/compat-check.sh 6379 7379
+      - name: redis-benchmark smoke test
+        run: redis-benchmark -p 7379 -q -n 20000 -c 20 -t set,get,lpush,zadd
