@@ -1,10 +1,17 @@
-# Denis
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="Denis" width="420">
+  </picture>
+</p>
 
-[![CI](https://github.com/HuNTer8272/denis/actions/workflows/ci.yml/badge.svg)](https://github.com/HuNTer8272/denis/actions/workflows/ci.yml)
-![Java 21](https://img.shields.io/badge/Java-21-orange)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<p align="center"><b>A Redis-compatible in-memory data store, written from scratch in Java 21.</b></p>
 
-**A Redis-compatible in-memory data store, written from scratch in Java 21.**
+<p align="center">
+  <a href="https://github.com/HuNTer8272/denis/actions/workflows/ci.yml"><img src="https://github.com/HuNTer8272/denis/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Java-21-orange" alt="Java 21">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+</p>
 
 Denis speaks RESP, the Redis wire protocol, so the real `redis-cli`, `redis-benchmark` and existing client
 libraries such as Jedis connect to it unchanged. It implements 159 commands across strings, lists, hashes,
